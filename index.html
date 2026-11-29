@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Ñellen</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <!-- Lluvia de corazones de fondo -->
+  <div id="lluvia-corazones" aria-hidden="true"></div>
+
+  <!-- PORTADA -->
+  <header class="portada">
+    <img class="portada-img" data-chroma src="img/bubu y dudu abrazandose.png
+    " alt="Bubu y Dudu abrazándose">
+    <p class="portada-pre">Un regalo para el dia mas especial del mundo</p>
+    <h1> Tu pumpe mi Ñellen</h1>
+    <p class="portada-sub">Feliz cumpleaños❤</p>
+    <a class="btn" href="#globos">Empezar mi regalo</a>
+  </header>
+
+  <!-- MENÚ -->
+  <nav class="menu" aria-label="Juegos del regalo">
+    <a href="#globos">Globos</a>
+    <a href="#pastel">Pastel</a>
+    <a href="#memoria">Memoria</a>
+    <a href="#razones">Razones</a>
+    <a href="#raspa">Vales</a>
+  </nav>
+
+  <main>
+
+    <!-- 1. GLOBOS -->
+    <section id="globos" class="seccion reveal">
+      <h2>Revienta los globos</h2>
+      <p class="seccion-texto">Cada globo guarda algo que quiero decirte. Dispara a todos los que puedas.</p>
+
+      <div class="caja">
+        <div id="area-globos" class="area-globos">
+          <img class="deco-girando" src="img/dudu girando.gif" alt="Dudu girando">
+        </div>
+        <div class="globos-info">
+          <span class="pildora">Mensajes descubiertos: <strong id="contador-globos">0</strong> / <strong id="total-globos">10</strong></span>
+        </div>
+        <p id="mensaje-globo" class="mensaje-globo">Toca un globo para empezar ❤</p>
+      </div>
+    </section>
+
+    <!-- 2. PASTEL -->
+    <section id="pastel" class="seccion reveal">
+      <h2>Apaga las velas</h2>
+      <p class="seccion-texto">17 velas, una por cada año. Toca cada una para apagarla y pide un deseo.</p>
+
+      <div class="caja caja-centro">
+        <div class="pastel">
+          <div id="velas" class="velas"></div>
+          <div class="capa capa-1"></div>
+          <div class="capa capa-2"></div>
+          <div class="capa capa-3"></div>
+          <div class="plato"></div>
+        </div>
+
+        <span class="pildora">Velas apagadas: <strong id="contador-velas">0</strong> / 17</span>
+
+        <div class="botones">
+          <button id="btn-reencender" class="btn btn-suave" type="button">Volver a encender</button>
+          <button id="btn-leer-mensaje" class="btn" type="button" hidden>Leer mi mensaje otra vez</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMORIA -->
+    <section id="memoria" class="seccion reveal">
+      <h2>Encuentra las parejas</h2>
+      <p class="seccion-texto">Voltea las cartas y une cada pareja de Bubu y Dudu.</p>
+
+      <div class="caja caja-centro">
+        <div id="tablero" class="tablero"></div>
+        <span class="pildora">Intentos: <strong id="contador-intentos">0</strong></span>
+        <p id="mensaje-memoria" class="mensaje-globo" hidden></p>
+        <button id="btn-reiniciar-memoria" class="btn btn-suave" type="button">Barajar de nuevo</button>
+      </div>
+    </section>
+
+    <!-- 4. RAZONES -->
+    <section id="razones" class="seccion reveal">
+      <h2>Dudu tiene algo que decirte</h2>
+      <p class="seccion-texto">Cada vez que toques el botón, Dudu te dirá una razón por la que te amo.</p>
+
+      <div class="caja">
+        <div class="razones-caja">
+          <img id="dudu-paleta" class="dudu-paleta" src="img/dudu comiendo paleta.gif" alt="Dudu comiendo paleta">
+          <div id="razon-texto" class="burbuja">Toca el botón para escuchar a Dudu ❤</div>
+        </div>
+        <div class="botones">
+          <button id="btn-razon" class="btn" type="button">Quiero otra razón</button>
+        </div>
+        <p class="centrado"><span class="pildora">Razones descubiertas: <strong id="contador-razones">0</strong> / <strong id="total-razones">14</strong></span></p>
+      </div>
+    </section>
+
+    <!-- 5. VALES -->
+    <section id="raspa" class="seccion reveal">
+      <h2>Raspa y descubre tu vale</h2>
+      <p class="seccion-texto">Pasa el dedo o el cursor sobre la tarjeta para descubrir un vale especial.</p>
+
+      <div class="caja caja-centro">
+        <div id="raspa-caja" class="raspa-caja">
+          <div id="vale-texto" class="vale-texto"></div>
+          <canvas id="raspa-lienzo"></canvas>
+        </div>
+        <div class="botones">
+          <button id="btn-otro-vale" class="btn btn-suave" type="button">Otro vale</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <img src="img/bubu y dudu corazon.png" alt="Bubu y Dudu con un corazón" class="pie-img">
+    <p>Hecho con todo mi amor para ti, mi dinoñellen ❤</p>
+  </footer>
+
+  <!-- MENSAJE ESPECIAL (aparece al apagar las 17 velas) -->
+  <div id="modal-mensaje" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-caja">
+      <button id="cerrar-modal" class="modal-cerrar" type="button" aria-label="Cerrar mensaje">&times;</button>
+      <img src="img/bubu y dudu corazon.png" alt="" class="modal-img">
+      <h3 id="modal-titulo">Feliz cumpleaños, mi niña hermosa ❤</h3>
+
+      <p>Feliz cumpleaños mi niña hermosa, espero que hoy la pases muy bien porque te lo mereces. Sé que ha sido un año muy difícil para ti y por esa misma razón deseo tanto que hoy puedas sonreír mucho, que sientas que de verdad es un día especial. Te amo muchísimo Ñellen y no tienes la más mínima idea de lo feliz que fui el día que te conocí. Ese día me emocioné tanto porque sentí una conexión tan única y solo me ha pasado contigo. Desde un inicio supe que te iba a amar tanto y que ibas a ser tan importante en mi vida.</p>
+
+      <p>Te juro que siempre estaré a tu lado para apoyarte, para escucharte y para animarte en esos momentos donde no te sientas bien. Prometo limpiarte cada lágrima que baje por tu hermoso rostro, juro que encontraré miles de chistes con tal de hacerte sonreír un segundo. Quiero y deseo tanto que seas feliz porque eres la mujer más especial y única, y alguien como tú solo merece cosas buenas. Feliz cumpleaños mi niña hermosa y que lo sigas cumpliendo muchos años más, me esforzaré para que cada cumple puedas esperarlo con ansias.</p>
+
+      <p class="modal-firma">Te amo mi dinoñellen. MUAAA ❤</p>
+
+      <img src="img/dudu girando.gif" alt="Dudu girando" class="modal-gif">
+    </div>
+  </div>
+
+  <!-- Librería de confeti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>

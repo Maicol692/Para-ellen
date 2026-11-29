@@ -1,0 +1,736 @@
+/* ============================================
+   PALETA: fondo blanco + vinotinto
+   ============================================ */
+:root {
+  --vino: #7b1e3a;
+  --vino-oscuro: #5a1229;
+  --vino-claro: #a63a56;
+  --rosa: #d98ca0;
+  --rosa-suave: #fbeef1;
+  --borde: #f0c9d3;
+  --texto: #3b1020;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-style: normal;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
+body {
+  font-family: "Nunito", Arial, sans-serif;
+  background: #ffffff;
+  color: var(--texto);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: "Fredoka", "Nunito", sans-serif;
+  color: var(--vino);
+  font-weight: 600;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Lo importante queda por encima de la lluvia de corazones */
+.portada, .menu, main, .pie {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   LLUVIA DE CORAZONES
+   ============================================ */
+#lluvia-corazones {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.corazon-cae {
+  position: absolute;
+  top: -40px;
+  color: var(--vino);
+  opacity: 0.18;
+  animation: caer linear forwards;
+}
+
+@keyframes caer {
+  to { transform: translateY(115vh) rotate(40deg); }
+}
+
+/* ============================================
+   BOTONES Y PÍLDORAS
+   ============================================ */
+.btn {
+  display: inline-block;
+  background: var(--vino);
+  color: #ffffff;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 2px solid var(--vino);
+  border-radius: 999px;
+  padding: 0.75rem 1.6rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover { background: var(--vino-oscuro); transform: translateY(-2px); }
+.btn:active { transform: scale(0.97); }
+
+.btn-suave {
+  background: #ffffff;
+  color: var(--vino);
+}
+.btn-suave:hover { background: var(--rosa-suave); }
+
+.btn:focus-visible,
+.menu a:focus-visible,
+.vela:focus-visible,
+.carta:focus-visible {
+  outline: 3px solid var(--vino-claro);
+  outline-offset: 3px;
+}
+
+.pildora {
+  display: inline-block;
+  background: var(--rosa-suave);
+  color: var(--vino);
+  border: 2px solid var(--borde);
+  border-radius: 999px;
+  padding: 0.3rem 1rem;
+  font-weight: 700;
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.centrado { text-align: center; margin-top: 1rem; }
+
+/* ============================================
+   PORTADA
+   ============================================ */
+.portada {
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.2rem;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(123, 30, 58, 0.10), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(123, 30, 58, 0.10), transparent 40%);
+}
+
+.portada-img {
+  width: min(280px, 70vw);
+  animation: flotar 3.5s ease-in-out infinite;
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+.portada-pre {
+  margin-top: 1rem;
+  font-size: 1.15rem;
+  color: var(--vino-claro);
+  font-weight: 700;
+}
+
+.portada h1 {
+  font-size: clamp(4rem, 16vw, 7.5rem);
+  line-height: 1.05;
+  letter-spacing: 1px;
+}
+
+.portada-sub {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.4rem;
+  color: var(--vino);
+  margin-bottom: 1.6rem;
+}
+
+/* ============================================
+   MENÚ
+   ============================================ */
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 2px solid var(--borde);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.menu a {
+  color: var(--vino);
+  text-decoration: none;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 500;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.menu a:hover {
+  background: var(--rosa-suave);
+  border-color: var(--borde);
+}
+
+/* ============================================
+   SECCIONES
+   ============================================ */
+.seccion {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3.5rem 1.2rem 1rem;
+  text-align: center;
+}
+
+.seccion h2 {
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+}
+
+.seccion-texto {
+  max-width: 520px;
+  margin: 0.4rem auto 1.4rem;
+}
+
+.caja {
+  background: #ffffff;
+  border: 2px solid var(--borde);
+  border-radius: 28px;
+  padding: 1.2rem;
+  box-shadow: 0 10px 30px rgba(123, 30, 58, 0.10);
+}
+
+.caja-centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Aparición suave (solo si hay JavaScript) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.js .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================
+   1. GLOBOS
+   ============================================ */
+.area-globos {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(#ffffff, var(--rosa-suave));
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.deco-girando {
+  position: absolute;
+  left: 8px;
+  bottom: 4px;
+  width: 90px;
+  pointer-events: none;
+}
+
+.globo {
+  position: absolute;
+  bottom: -130px;
+  width: var(--w);
+  height: calc(var(--w) * 1.22);
+  border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%;
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.6) 0 9%, transparent 10%),
+    var(--color);
+  cursor: crosshair;
+  touch-action: manipulation;
+  animation: subir var(--dur) linear forwards;
+}
+
+/* nudo */
+.globo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 12px;
+  height: 9px;
+  background: var(--color);
+  transform: translateX(-50%);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* hilo */
+.globo::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 44px;
+  margin-top: 2px;
+  background: #b8a0a6;
+}
+
+@keyframes subir {
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(var(--sway), -300px); }
+  100% { transform: translate(0, -640px); }
+}
+
+.particula-corazon {
+  position: absolute;
+  color: var(--vino);
+  pointer-events: none;
+  animation: salir 0.9s ease-out forwards;
+}
+
+@keyframes salir {
+  from { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+  to {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.texto-flotante {
+  position: absolute;
+  width: max-content;
+  max-width: 80%;
+  background: var(--vino);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: 18px;
+  text-align: center;
+  pointer-events: none;
+  z-index: 5;
+  animation: texto-sube 2.4s ease-out forwards;
+}
+
+@keyframes texto-sube {
+  0%   { transform: translateY(10px) scale(0.8); opacity: 0; }
+  15%  { transform: translateY(0) scale(1); opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(-60px); opacity: 0; }
+}
+
+.globos-info { margin-top: 1rem; }
+
+.mensaje-globo {
+  margin-top: 0.8rem;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.35rem;
+  color: var(--vino);
+  min-height: 2rem;
+}
+
+.mensaje-globo.nuevo { animation: aparecer 0.5s ease; }
+
+@keyframes aparecer {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* ============================================
+   2. PASTEL
+   ============================================ */
+.pastel {
+  position: relative;
+  width: min(340px, 88vw);
+  margin: 2.2rem auto 0;
+}
+
+.velas {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.vela {
+  flex: 1 1 0;
+  max-width: 12px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px 3px 0 0;
+  background: repeating-linear-gradient(45deg, #ffffff 0 4px, var(--vino-claro) 4px 8px);
+  position: relative;
+  cursor: pointer;
+}
+
+/* mecha */
+.vela::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  width: 2px;
+  height: 6px;
+  margin-left: -1px;
+  background: #3b1020;
+}
+
+.llama {
+  position: absolute;
+  left: 50%;
+  top: -22px;
+  width: 10px;
+  height: 17px;
+  margin-left: -5px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 50% 70%, #fff3b0 0 30%, #ffb347 60%, #ff7a2f 100%);
+  box-shadow: 0 0 10px 3px rgba(255, 183, 77, 0.65);
+  transform-origin: 50% 100%;
+  animation: parpadeo 0.7s ease-in-out infinite alternate;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+@keyframes parpadeo {
+  from { transform: scale(1, 1) rotate(-4deg); }
+  to   { transform: scale(0.9, 1.12) rotate(4deg); }
+}
+
+.vela.apagada .llama {
+  opacity: 0;
+  transform: scale(0);
+  animation: none;
+}
+
+.vela.apagada { cursor: default; }
+
+.humo {
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: rgba(120, 100, 105, 0.55);
+  pointer-events: none;
+  animation: humo 1.4s ease-out forwards;
+}
+
+@keyframes humo {
+  0%   { transform: translateY(0) scale(1); opacity: 0.8; }
+  100% { transform: translateY(-55px) translateX(8px) scale(4); opacity: 0; }
+}
+
+.capa { margin: 0 auto; position: relative; }
+
+.capa-1 {
+  height: 56px;
+  background: var(--rosa-suave);
+  border: 2px solid var(--borde);
+  border-radius: 16px 16px 0 0;
+}
+
+.capa-2 {
+  height: 66px;
+  background: var(--vino);
+}
+
+.capa-2::before {
+  content: "❤  ❤  ❤  ❤  ❤  ❤  ❤";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 1.05rem;
+  white-space: pre;
+}
+
+.capa-3 {
+  height: 66px;
+  width: 108%;
+  margin-left: -4%;
+  background: var(--vino-oscuro);
+  border-radius: 0 0 14px 14px;
+}
+
+.plato {
+  width: 122%;
+  margin-left: -11%;
+  height: 14px;
+  background: #e8d5da;
+  border-radius: 50%;
+  margin-top: -4px;
+}
+
+/* ============================================
+   3. MEMORIA
+   ============================================ */
+.tablero {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  width: min(520px, 100%);
+}
+
+.carta {
+  aspect-ratio: 3 / 4;
+  perspective: 800px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.carta-interior {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+.carta.volteada .carta-interior { transform: rotateY(180deg); }
+
+.cara {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.frente {
+  background: linear-gradient(135deg, var(--vino), var(--vino-claro));
+  color: #ffffff;
+  font-size: 2rem;
+  border: 2px solid var(--vino-oscuro);
+}
+
+.dorso {
+  background: #ffffff;
+  border: 2px solid var(--borde);
+  transform: rotateY(180deg);
+  padding: 4px;
+}
+
+.dorso img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.carta.acertada .dorso {
+  border-color: var(--vino);
+  box-shadow: 0 0 0 3px rgba(123, 30, 58, 0.25);
+}
+
+/* ============================================
+   4. RAZONES
+   ============================================ */
+.razones-caja {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+.dudu-paleta {
+  width: 150px;
+  height: auto;
+}
+
+.dudu-paleta.salto { animation: salto 0.5s ease; }
+
+@keyframes salto {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-18px) rotate(-4deg); }
+  70% { transform: translateY(0) rotate(3deg); }
+}
+
+.burbuja {
+  flex: 1 1 260px;
+  min-height: 110px;
+  display: grid;
+  place-items: center;
+  padding: 1.2rem;
+  text-align: center;
+  background: var(--rosa-suave);
+  border: 2px solid var(--vino-claro);
+  border-radius: 22px;
+  color: var(--vino-oscuro);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.burbuja.nuevo { animation: aparecer 0.45s ease; }
+
+/* ============================================
+   5. VALES (RASPA)
+   ============================================ */
+.raspa-caja {
+  position: relative;
+  width: min(380px, 100%);
+  height: 160px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px dashed var(--vino);
+}
+
+.vale-texto {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
+  background: #ffffff;
+  color: var(--vino);
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.35rem;
+}
+
+#raspa-lienzo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: pointer;
+  transition: opacity 0.6s ease;
+}
+
+/* ============================================
+   PIE
+   ============================================ */
+.pie {
+  text-align: center;
+  padding: 3rem 1.2rem 3rem;
+  color: var(--vino);
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.2rem;
+}
+
+.pie-img {
+  width: 200px;
+  margin: 0 auto 0.8rem;
+}
+
+/* ============================================
+   MENSAJE ESPECIAL (MODAL)
+   ============================================ */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(90, 18, 41, 0.6);
+}
+
+.modal.abierto { display: flex; }
+
+.modal-caja {
+  position: relative;
+  width: min(640px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 3px solid var(--vino);
+  border-radius: 26px;
+  padding: 1.8rem 1.5rem 1.5rem;
+  text-align: center;
+  animation: aparecer 0.5s ease;
+}
+
+.modal-caja h3 {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  margin-bottom: 1rem;
+}
+
+.modal-caja p {
+  margin-bottom: 1rem;
+  line-height: 1.75;
+  text-align: left;
+}
+
+.modal-firma {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.4rem;
+  color: var(--vino);
+  text-align: center !important;
+}
+
+.modal-img { width: 150px; margin: 0 auto 0.6rem; }
+.modal-gif { width: 110px; margin: 0.4rem auto 0; }
+
+.modal-cerrar {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--rosa-suave);
+  color: var(--vino);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-cerrar:hover { background: var(--borde); }
+
+/* ============================================
+   AJUSTES PARA CELULAR
+   ============================================ */
+@media (max-width: 520px) {
+  .area-globos { height: 380px; }
+  .menu { justify-content: flex-start; }
+  .frente { font-size: 1.5rem; }
+  .dudu-paleta { width: 120px; }
+}
